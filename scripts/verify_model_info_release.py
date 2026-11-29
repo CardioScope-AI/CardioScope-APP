@@ -106,7 +106,18 @@ def verify():
         assert catalog_headers["Cache-Control"] == "no-store"
         if os.environ.get("COMPARISON_MODEL_PATHS"):
             assert any(card["model_name"] == "XGBClassifier" for card in catalog["models"])
-        # A real request must still use the active RF, independent of the catalogue.
+        if os.environ.get('COMPARISON_REPORT_PATHS'):
+            assert {'SVC', 'LogisticRegression'} <= {card['model_name'] for card in catalog['models']}
+            logistic = next(card for card in catalog['models'] if card['model_name'] == 'LogisticRegression')
+            if info['model_name'] == 'LogisticRegression':
+                assert logistic['artifact_sha256'] == manifest['artifact_sha256']
+                assert logistic['evidence_kind'] == 'model_release'
+            else:
+                assert logistic['artifact_sha256'] is None
+            assert logistic['evaluation']['confusion_matrix'] == dict(true_negative=28, false_positive=5, false_negative=2, true_positive=26)
+            assert logistic['evaluation']['test_metrics']['accuracy'] == .8852
+            assert all(score is not None for score in logistic['evaluation']['test_metrics'].values())
+        # A real request must use the configured active release, independent of the catalogue.
         from app.model_info import load_snapshot
         from app.profile import COLUMNS
         import pandas as pd
@@ -114,8 +125,19 @@ def verify():
                        restecg=2, thalach=150, exang=0, oldpeak=2.3, slope=3, ca=0, thal=6)
         predictor, _ = load_snapshot(model)
         expected = int(predictor.predict(pd.DataFrame([profile], columns=COLUMNS))[0])
-        predict_status, predicted, _ = request('/predict', profile, {'Content-Type': 'application/json'})
+        token_status, prediction_csrf, _ = request('/admin/csrf')
+        assert token_status == 200
+        predict_status, predicted, _ = request('/predict', profile, {
+            'Content-Type': 'application/json', 'Origin': base,
+            'X-CSRF-Token': prediction_csrf['csrf_token'],
+        })
         assert predict_status == 200 and predicted['prediction'] == expected
+        from app.models import Simulation
+        with Session(engine) as db:
+            saved = db.scalars(sa.select(Simulation)).one()
+            assert saved.model_version == info['model_version']
+            assert saved.artifact_sha256 == info['artifact_sha256']
+            assert saved.prediction == expected
         return {"verified_at_utc": datetime.now(timezone.utc).isoformat().replace("+00:00", "Z"),
                 "scope": "Docker/Linux; real release; temporary PostgreSQL database and admin; HTTP loopback",
                 "http_checks": {"health": 200, "anonymous_model_info": anonymous,
@@ -125,6 +147,7 @@ def verify():
                                 "active_prediction": predict_status},
                 "catalog_versions": [card["model_version"] for card in catalog["models"]],
                 "catalog": catalog,
+                "history_model_version_verified": True,
                 "model_version": info["model_version"], "artifact_sha256": info["artifact_sha256"],
                 "test_accuracy": info["evaluation"]["test_metrics"]["accuracy"],
                 "cache_control": headers["Cache-Control"]}
