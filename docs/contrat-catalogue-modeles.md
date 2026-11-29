@@ -1,9 +1,14 @@
 # Catalogue des modèles évalués
 
-Extension du contrat : Random Forest reste le seul prédicteur actif. XGBoost
-est disponible pour consulter ses performances, sans sélection d’algorithme
-dans le formulaire de simulation. SVM et régression logistique ne sont pas
-affichés tant que leurs exports et leur prise en charge ne sont pas validés.
+L’extension [comparaison des quatre modèles](comparaison-quatre-modeles.md)
+ajoute la fiche rapport SVM et distingue ses preuves des pipelines
+exportés. La nullabilité de `artifact_sha256` concerne uniquement les fiches
+`evaluation_report` du catalogue, jamais la fiche du prédicteur actif.
+
+Extension du contrat : la régression logistique est le prédicteur actif validé
+par l’équipe ; voir [la procédure](modele-actif-logistique.md). Random Forest,
+XGBoost et SVM sont disponibles pour comparer les performances, sans sélection
+d’algorithme dans le formulaire de simulation.
 
 ## GET /models
 
@@ -14,7 +19,7 @@ Voir [l’exemple complet issu de la vérification HTTP](exemples/catalogue-mode
 Chaque fiche reprend le
 schéma réel de `/model-info` (version, SHA-256 du pipeline, `model_name`, dataset,
 13 variables, cible, évaluation, limites). `model_name` accepte
-`RandomForestClassifier` ou `XGBClassifier`. L’évaluation contient les tailles
+`RandomForestClassifier`, `XGBClassifier`, `LogisticRegression` ou `SVC`. L’évaluation contient les tailles
 train/test, les plis CV, les moyennes CV, les scores du test et la matrice de
 confusion. La spécificité CV est facultative et vaut null si non fournie.
 Les scores sont compris entre 0 et 1, null pour une mesure absente. Les versions
@@ -42,8 +47,8 @@ ne désérialise pas les pipelines de comparaison. Il n’a donc pas besoin de l
 bibliothèque XGBoost pour consulter les scores. Les chemins ne viennent pas
 d’une requête HTTP et ne sont pas exposés dans la réponse.
 
-Dans APP, conserver `MODEL_PATH=/models/releases/rf-cleveland-v1/pipeline.joblib`
-et ajouter `COMPARISON_MODEL_PATHS=/models/releases/xgb-cleveland-v1/pipeline.joblib`
+Dans APP, définir `MODEL_PATH=/models/releases/lr-cleveland-v1/pipeline.joblib`
+et `COMPARISON_MODEL_PATHS=/models/releases/rf-cleveland-v1/pipeline.joblib,/models/releases/xgb-cleveland-v1/pipeline.joblib`
 au `.env` local. Les pipelines joblib restent hors de Git : transférer le dossier
 complet depuis une source de confiance et le vérifier dans DATA-ML.
 Puis lancer `docker compose up -d --build`.

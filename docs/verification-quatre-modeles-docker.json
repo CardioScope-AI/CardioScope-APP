@@ -1,0 +1,278 @@
+{
+  "verified_at_utc": "2026-11-29T17:09:40.299534Z",
+  "scope": "Docker/Linux; real release; temporary PostgreSQL database and admin; HTTP loopback",
+  "http_checks": {
+    "health": 200,
+    "anonymous_model_info": 401,
+    "csrf": 200,
+    "login": 200,
+    "me": 200,
+    "authenticated_model_info": 200,
+    "anonymous_catalog": 401,
+    "authenticated_catalog": 200,
+    "active_prediction": 200
+  },
+  "catalog_versions": [
+    "rf-cleveland-v1",
+    "xgb-cleveland-v1",
+    "svm-rbf-cleveland-report-v1",
+    "lr-cleveland-report-v2"
+  ],
+  "catalog": {
+    "schema_version": 1,
+    "active_model_version": "rf-cleveland-v1",
+    "models": [
+      {
+        "schema_version": 1,
+        "model_version": "rf-cleveland-v1",
+        "artifact_sha256": "66a7e43813af0416fbbaa5af209e6b0ab852d9d4b8359e7a7bf132698ad0753d",
+        "model_name": "RandomForestClassifier",
+        "dataset": "UCI Heart Disease / Cleveland",
+        "features": [
+          "age",
+          "sex",
+          "cp",
+          "trestbps",
+          "chol",
+          "fbs",
+          "restecg",
+          "thalach",
+          "exang",
+          "oldpeak",
+          "slope",
+          "ca",
+          "thal"
+        ],
+        "target": {
+          "0": "absence",
+          "1": "pr\u00e9sence"
+        },
+        "evaluation": {
+          "train_samples": 242,
+          "test_samples": 61,
+          "cv_folds": 5,
+          "cv_metrics": {
+            "accuracy": 0.8181,
+            "precision": 0.8173,
+            "recall": 0.7826,
+            "f1": 0.7948,
+            "roc_auc": 0.8967,
+            "specificity": null
+          },
+          "test_metrics": {
+            "accuracy": 0.8689,
+            "precision": 0.8125,
+            "recall": 0.9286,
+            "f1": 0.8667,
+            "roc_auc": 0.9421,
+            "specificity": 0.8182
+          },
+          "confusion_matrix": {
+            "true_negative": 27,
+            "false_positive": 6,
+            "false_negative": 2,
+            "true_positive": 26
+          }
+        },
+        "limitations": [
+          "D\u00e9monstrateur p\u00e9dagogique ; ceci ne constitue pas un diagnostic m\u00e9dical.",
+          "Utiliser uniquement des profils fictifs.",
+          "Dataset historique Cleveland de 303 observations ; absence de validation externe d\u00e9montr\u00e9e.",
+          "La classe 0 ou 1 ne pr\u00e9dit pas un risque \u00e0 5 ou 10 ans ; des erreurs sont possibles.",
+          "Probabilit\u00e9s non calibr\u00e9es et performances par sous-groupe non \u00e9tablies.",
+          "Le mod\u00e8le ne se r\u00e9entra\u00eene pas automatiquement \u00e0 partir des nouvelles donn\u00e9es ou des simulations enregistr\u00e9es."
+        ],
+        "evidence_kind": "model_release",
+        "evidence_sha256": null
+      },
+      {
+        "schema_version": 1,
+        "model_version": "xgb-cleveland-v1",
+        "artifact_sha256": "19769cbb5d60d6320b97f8e40e2a3ba069aafdfd9b0f5b86421c47ebfef5b30d",
+        "model_name": "XGBClassifier",
+        "dataset": "UCI Heart Disease / Cleveland",
+        "features": [
+          "age",
+          "sex",
+          "cp",
+          "trestbps",
+          "chol",
+          "fbs",
+          "restecg",
+          "thalach",
+          "exang",
+          "oldpeak",
+          "slope",
+          "ca",
+          "thal"
+        ],
+        "target": {
+          "0": "absence",
+          "1": "pr\u00e9sence"
+        },
+        "evaluation": {
+          "train_samples": 242,
+          "test_samples": 61,
+          "cv_folds": 5,
+          "cv_metrics": {
+            "accuracy": 0.8017,
+            "precision": 0.7869,
+            "recall": 0.7834,
+            "f1": 0.7828,
+            "roc_auc": 0.8843,
+            "specificity": 0.8165
+          },
+          "test_metrics": {
+            "accuracy": 0.918,
+            "precision": 0.871,
+            "recall": 0.9643,
+            "f1": 0.9153,
+            "roc_auc": 0.9524,
+            "specificity": 0.8788
+          },
+          "confusion_matrix": {
+            "true_negative": 29,
+            "false_positive": 4,
+            "false_negative": 1,
+            "true_positive": 27
+          }
+        },
+        "limitations": [
+          "D\u00e9monstrateur p\u00e9dagogique ; ceci ne constitue pas un diagnostic m\u00e9dical.",
+          "Utiliser uniquement des profils fictifs.",
+          "Dataset historique Cleveland de 303 observations ; absence de validation externe d\u00e9montr\u00e9e.",
+          "La classe 0 ou 1 ne pr\u00e9dit pas un risque \u00e0 5 ou 10 ans ; des erreurs sont possibles.",
+          "Probabilit\u00e9s non calibr\u00e9es et performances par sous-groupe non \u00e9tablies.",
+          "Le mod\u00e8le ne se r\u00e9entra\u00eene pas automatiquement \u00e0 partir des nouvelles donn\u00e9es ou des simulations enregistr\u00e9es."
+        ],
+        "evidence_kind": "model_release",
+        "evidence_sha256": null
+      },
+      {
+        "schema_version": 1,
+        "model_version": "svm-rbf-cleveland-report-v1",
+        "artifact_sha256": null,
+        "model_name": "SVC",
+        "dataset": "UCI Heart Disease / Cleveland",
+        "features": [
+          "age",
+          "sex",
+          "cp",
+          "trestbps",
+          "chol",
+          "fbs",
+          "restecg",
+          "thalach",
+          "exang",
+          "oldpeak",
+          "slope",
+          "ca",
+          "thal"
+        ],
+        "target": {
+          "0": "absence",
+          "1": "pr\u00e9sence"
+        },
+        "evaluation": {
+          "train_samples": 242,
+          "test_samples": 61,
+          "cv_folds": 5,
+          "cv_metrics": {
+            "accuracy": 0.8306972789115648,
+            "precision": 0.8440646877987031,
+            "recall": 0.7743083003952569,
+            "f1": 0.8050038850038851,
+            "roc_auc": 0.8914124522820174,
+            "specificity": null
+          },
+          "test_metrics": {
+            "accuracy": 0.8360655737704918,
+            "precision": 0.8,
+            "recall": 0.8571428571428571,
+            "f1": 0.8275862068965517,
+            "roc_auc": 0.9512987012987013,
+            "specificity": 0.8181818181818182
+          },
+          "confusion_matrix": {
+            "true_negative": 27,
+            "false_positive": 6,
+            "false_negative": 4,
+            "true_positive": 24
+          }
+        },
+        "limitations": [
+          "D\u00e9monstrateur p\u00e9dagogique ; profils fictifs uniquement, sans validation clinique externe.",
+          "Fiche issue des rapports publi\u00e9s par l\u2019\u00e9quipe ; aucun pipeline sauvegard\u00e9 n\u2019est associ\u00e9 \u00e0 cette fiche.",
+          "La classe pr\u00e9dite ne repr\u00e9sente pas un risque \u00e0 5 ou 10 ans.",
+          "Les hyperparam\u00e8tres SVM ont \u00e9t\u00e9 s\u00e9lectionn\u00e9s sur ces m\u00eames plis CV : les scores CV de s\u00e9lection peuvent \u00eatre optimistes et ne sont pas une validation imbriqu\u00e9e."
+        ],
+        "evidence_kind": "evaluation_report",
+        "evidence_sha256": "90de9db534d76d31d6e2af0a7f1efa34848101b8b165ab1a4b685e6588f58fc2"
+      },
+      {
+        "schema_version": 1,
+        "model_version": "lr-cleveland-report-v2",
+        "artifact_sha256": null,
+        "model_name": "LogisticRegression",
+        "dataset": "UCI Heart Disease / Cleveland",
+        "features": [
+          "age",
+          "sex",
+          "cp",
+          "trestbps",
+          "chol",
+          "fbs",
+          "restecg",
+          "thalach",
+          "exang",
+          "oldpeak",
+          "slope",
+          "ca",
+          "thal"
+        ],
+        "target": {
+          "0": "absence",
+          "1": "pr\u00e9sence"
+        },
+        "evaluation": {
+          "train_samples": 242,
+          "test_samples": 61,
+          "cv_folds": 5,
+          "cv_metrics": {
+            "accuracy": 0.8471,
+            "precision": 0.8768,
+            "recall": 0.7834,
+            "f1": 0.8245,
+            "roc_auc": 0.9025,
+            "specificity": null
+          },
+          "test_metrics": {
+            "accuracy": 0.8852,
+            "precision": 0.8387,
+            "recall": 0.9286,
+            "f1": 0.8814,
+            "roc_auc": 0.9665,
+            "specificity": 0.8485
+          },
+          "confusion_matrix": {
+            "true_negative": 28,
+            "false_positive": 5,
+            "false_negative": 2,
+            "true_positive": 26
+          }
+        },
+        "limitations": [
+          "D\u00e9monstrateur p\u00e9dagogique ; profils fictifs uniquement, sans validation clinique externe.",
+          "Fiche issue des rapports publi\u00e9s par l\u2019\u00e9quipe ; aucun pipeline sauvegard\u00e9 n\u2019est associ\u00e9 \u00e0 cette fiche.",
+          "La classe pr\u00e9dite ne repr\u00e9sente pas un risque \u00e0 5 ou 10 ans."
+        ],
+        "evidence_kind": "evaluation_report",
+        "evidence_sha256": "425f5e12dc62da61160d6b511de838b1604f4c1135303d7bb23de86b80ad8c65"
+      }
+    ]
+  },
+  "model_version": "rf-cleveland-v1",
+  "artifact_sha256": "66a7e43813af0416fbbaa5af209e6b0ab852d9d4b8359e7a7bf132698ad0753d",
+  "test_accuracy": 0.8689,
+  "cache_control": "no-store"
+}
